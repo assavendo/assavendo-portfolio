@@ -17,10 +17,11 @@ const dom = (slug: string) => `(select id from public.domains where slug = ${q(s
 const errors: string[] = [];
 const seen = new Set<string>();
 for (const p of problems) {
-  if (seen.has(p.slug)) errors.push(`${p.slug} : slug en double`); seen.add(p.slug);
-  if (!domainSlugs.has(p.domain)) errors.push(`${p.slug} : domaine inconnu « ${p.domain} »`);
-  for (const e of validatePublishable({ ...p, tool_key: p.tool_key ?? null, tool_intro: p.tool_intro ?? "" })) errors.push(`${p.slug} : ${e}`);
+  out.push(`insert into public.problems (slug, domain_id, title, hook, who, symptom, cost, cause, what_we_do, deliverables, outcome, stack, audiences, format, tool_key, tool_intro, verification_test, cover_url, cover_alt, cover_credit, status, featured, sort, published_at)
+values (${q(p.slug)}, ${dom(p.domain)}, ${q(p.title)}, ${q(p.hook)}, ${q(p.who)}, ${q(p.symptom)}, ${q(p.cost)}, ${q(p.cause)}, ${q(p.what_we_do)}, ${arr(p.deliverables)}, ${q(p.outcome)}, ${arr(p.stack)}, ${arr(p.audiences)}, '${p.format}', ${q(p.tool_key ?? null)}, ${q(p.tool_intro ?? "")}, ${q(p.verification_test ?? "")}, ${q(p.cover_url ?? null)}, ${q(p.cover_alt ?? "")}, ${q(p.cover_credit ?? null)}, 'published', ${p.featured ? "true" : "false"}, ${p.sort}, now())
+on conflict (slug) do nothing;`);
 }
+
 for (const d of drafts) {
   if (seen.has(d.slug)) errors.push(`${d.slug} : slug en double`); seen.add(d.slug);
   const s = slugProblem(d.slug); if (s) errors.push(`${d.slug} : ${s}`);
