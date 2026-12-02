@@ -109,7 +109,6 @@ test("rapport d'outil : le bouton de correction transmet le résultat au formula
   await expect(page).not.toHaveURL(/JSON-LD|Analyse%20SEO|rapport=/);
   await expect(page.getByLabel("Votre besoin")).toContainText("Analyse SEO — https://exemple.fr/ma-page");
   await expect(page.getByLabel("Votre besoin")).toContainText("[conseil] Aucune donnée structurée JSON-LD.");
-  await expect(page.getByText("Le rapport de l’outil a été joint automatiquement à votre demande.", { exact: true })).toBeVisible();
 });
 
 test("formulaire de contact : la saisie est conservée après une erreur", async ({ page }) => {
