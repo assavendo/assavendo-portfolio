@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
 import { normalizeToolReport, TOOL_REPORT_STORAGE_KEY, TOOL_REPORT_VERSION } from "@/lib/tool-report";
 
@@ -45,13 +44,13 @@ export function ToolActions({
 
   return (
     <div className="tool-actions no-print">
-      <Link
+      <a
         className="btn btn-primary"
         href={`/contact?sujet=${encodeURIComponent(subject)}`}
         onClick={attachReport}
       >
         {cta}
-      </Link>
+      </a>
       <button type="button" className="btn btn-ghost" onClick={copy}>Copier le rapport</button>
       <button type="button" className="btn btn-ghost" onClick={() => window.print()}>Imprimer ou enregistrer en PDF</button>
       <span className="muted small" role="status">{msg}</span>
