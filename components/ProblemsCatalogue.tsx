@@ -60,10 +60,11 @@ export async function ProblemsCatalogue({ searchParams, home = false }: { search
             <button className="btn btn-primary" type="submit">Rechercher</button>
           </form>
 
-          <p aria-live="polite" className="muted">
-            {results.length} {results.length > 1 ? "problèmes" : "problème"} correspondant{results.length > 1 ? "s" : ""} à ces critères
-            {active ? <> · <Link href={home ? "/" : "/problemes"}>Réinitialiser</Link></> : null}
-          </p>
+          {active ? (
+            <p className="muted" style={{ marginTop: "1rem" }}>
+              <Link href={home ? "/" : "/problemes"}>Réinitialiser les critères</Link>
+            </p>
+          ) : null}
 
           {results.length ? (
             <div className="cards">{results.map((p) => <ProblemCard key={p.id} p={p} />)}</div>
