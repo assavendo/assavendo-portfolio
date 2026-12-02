@@ -26,7 +26,8 @@ test("qualité professionnelle du catalogue", () => {
     for (const fragment of forbidden) assert.equal(v.includes(fragment), false, p.slug);
     const overlap = methodTerms(p.what_we_do).filter((term) => v.toLocaleLowerCase().includes(term)).slice(0, 3);
     assert.ok(overlap.length >= 1, p.slug + ": aucun mécanisme de la méthode dans le test");
-    const titleTerms = methodTerms(p.title).filter((term) => v.toLocaleLowerCase().includes(term));
+    const titleTokens = p.title.toLocaleLowerCase().match(/[a-zà-ÿ0-9-]{5,}/g) ?? [];
+    const titleTerms = [...new Set(titleTokens)].filter((term) => !stopWords.has(term) && v.toLocaleLowerCase().includes(term));
     assert.ok(titleTerms.length >= 1, p.slug + ": le test ne relie pas explicitement le scénario au problème");
     cores.add(coreVerification(v));
     art.add(problemArtSignature(p.slug, p.title));
