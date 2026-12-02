@@ -29,6 +29,18 @@ test("icônes, manifeste et aperçu de partage existent", async ({ request }) =>
   }
 });
 
+test("accueil : métadonnées SEO complètes", async ({ page }) => {
+  await page.goto("/");
+  const description = await page.locator('meta[name="description"]').getAttribute("content");
+  expect(description).toBeTruthy();
+  expect(description!.length).toBeGreaterThanOrEqual(120);
+  expect(description!.length).toBeLessThanOrEqual(160);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://example.com");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Problèmes web/);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", description!);
+  await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+});
+
 test("badge « Outil à tester » : cohérent avec le format de la fiche", async ({ page }) => {
   for (const [format, expectedBadge] of [["tool", true], ["study", false]] as const) {
     await page.goto(`/problemes?format=${format}`);
