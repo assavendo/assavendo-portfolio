@@ -25,13 +25,13 @@ export function ContactForm({ defaultMessage = "" }: { defaultMessage?: string }
       const raw = sessionStorage.getItem(TOOL_REPORT_STORAGE_KEY);
       if (!raw) return;
       const payload = JSON.parse(raw) as Partial<ToolReportPayload>;
-      const valid =
-        payload.version === TOOL_REPORT_VERSION &&
-        typeof payload.createdAt === "number" &&
-        Date.now() - payload.createdAt <= TOOL_REPORT_TTL_MS &&
-        typeof payload.subject === "string" &&
-        typeof payload.report === "string";
-      if (!valid) {
+      if (
+        payload.version !== TOOL_REPORT_VERSION ||
+        typeof payload.createdAt !== "number" ||
+        Date.now() - payload.createdAt > TOOL_REPORT_TTL_MS ||
+        typeof payload.subject !== "string" ||
+        typeof payload.report !== "string"
+      ) {
         sessionStorage.removeItem(TOOL_REPORT_STORAGE_KEY);
         return;
       }
