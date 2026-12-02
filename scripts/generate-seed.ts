@@ -1,6 +1,6 @@
 // Génère supabase/seed/001_contenu.sql de façon sûre.
 //  - domaines mis à jour ;
-//  - fiches rédigées publiées, jamais écrasées lors du seed ;
+//  - fiches rédigées publiées : les champs éditoriaux de vérification/média sont resynchronisés ;
 //  - brouillons conservés en brouillon.
 // Le script refuse de générer le seed si une règle éditoriale est violée.
 import { readFileSync, writeFileSync } from "node:fs";
