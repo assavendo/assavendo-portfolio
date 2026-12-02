@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { artNumbers, problemArtKind, problemArtSeed } from "@/lib/problem-art";
 
 type Props = { slug: string; title: string };
@@ -9,7 +10,7 @@ const DEEP = "#071a2c";
 const INK = "#102f49";
 const WHITE = "#e9f7ff";
 
-function Shell({ slug, title, children }: Props & { children: React.ReactNode }) {
+function Shell({ slug, title, children }: Props & { children: ReactNode }) {
   const seed = problemArtSeed(slug);
   const n = artNumbers(seed);
   const id = seed.toString(16);
