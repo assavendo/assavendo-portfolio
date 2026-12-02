@@ -27,7 +27,22 @@ export default function CartTool() {
           <div className="kpi" style={{ borderColor: "var(--ink)" }}><b>{money(r.recoveredRevenue)}</b><small>récupérable par mois ({fmt(r.recoveredOrders)} commandes)</small></div>
         </div>
       ) : <p className="muted" style={{ marginTop: "1rem" }}>Renseignez des valeurs valides (abandon inférieur à 100 %).</p>}
-      {r ? <ToolActions summary={`Paniers abandonnés : ${fmt(r.abandoned)} par mois, dont environ ${money(r.recoveredRevenue)} récupérables (${fmt(r.recoveredOrders)} commandes) selon mes hypothèses.`} subject={`Paniers abandonnés : ${money(r.recoveredRevenue)} récupérables par mois selon ma simulation`} cta="Réduire mes abandons de panier" /> : null}
+      {r ? <ToolActions
+        summary={`Paniers abandonnés : ${fmt(r.abandoned)} par mois, dont environ ${money(r.recoveredRevenue)} récupérables (${fmt(r.recoveredOrders)} commandes) selon mes hypothèses.`}
+        subject={`Paniers abandonnés : ${money(r.recoveredRevenue)} récupérables par mois selon ma simulation`}
+        cta="Réduire mes abandons de panier"
+        report={[
+          "Simulation des abandons de panier",
+          `Visites mensuelles : ${fmt(s.visits)} · conversion : ${fmt(s.conversionPct, 2)} %`,
+          `Panier moyen : ${money(s.avgOrder)} · abandon : ${fmt(s.abandonmentPct, 1)} %`,
+          `Part d'abandons récupérable supposée : ${fmt(s.recoveryGainPct, 1)} %`,
+          `Commandes mensuelles actuelles : ${fmt(r.orders)}`,
+          `Chiffre d'affaires actuel : ${money(r.revenue)}`,
+          `Paniers abandonnés : ${fmt(r.abandoned)}/mois`,
+          `Récupération estimée : ${fmt(r.recoveredOrders)} commandes · ${money(r.recoveredRevenue)}/mois`,
+          "Simulation indicative : le résultat réel doit être mesuré sur la boutique.",
+        ].join("\n")}
+      /> : null}
       <p className="muted small" style={{ marginTop: "1rem" }}>Simulation arithmétique : le taux de récupération réel dépend de votre boutique et doit être mesuré.</p>
     </div>
   );

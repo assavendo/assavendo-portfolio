@@ -30,7 +30,20 @@ export default function PagespeedTool() {
               <li key={i}><span className="badge b-warn">{i + 1}</span><div><strong>{o.title}</strong><p>{o.detail}{o.savingsMs ? ` Gain estimé : environ ${(o.savingsMs / 1000).toFixed(1).replace(".", ",")} s.` : ""}</p></div></li>
             ))}</ol>
           )}
-          <ToolActions summary={summary} subject={`Résultat du test de vitesse (${data.score}/100) pour ${data.url}`} cta="Obtenir le plan de correction" />
+          <ToolActions
+            summary={summary}
+            subject={`Résultat du test de vitesse (${data.score}/100) pour ${data.url}`}
+            cta="Obtenir le plan de correction"
+            report={[
+              `Test de vitesse mobile — ${data.url}`,
+              `Score : ${data.score}/100`,
+              ...data.metrics.map((m) => `${m.label} : ${m.display} [${word[m.rating]}]`),
+              data.field?.inp ? `INP réel (Chrome) : ${data.field.inp.value} ms` : "INP réel : non disponible",
+              data.opportunities.length
+                ? "Corrections prioritaires :\n" + data.opportunities.map((o, i) => `${i + 1}. ${o.title} — ${o.detail}${o.savingsMs ? ` — gain estimé : ${(o.savingsMs / 1000).toFixed(1).replace(".", ",")} s` : ""}`).join("\n")
+                : "Corrections prioritaires : aucune détectée sur cette mesure.",
+            ].join("\n")}
+          />
         </div>
       ) : null}
     </div>

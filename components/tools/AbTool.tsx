@@ -27,7 +27,20 @@ export default function AbTool() {
             {sig.pValue < 0.05 ? "L'écart est statistiquement significatif au seuil de 5 %, à condition d'avoir atteint la taille d'échantillon prévue et de ne pas avoir arrêté le test au premier écart favorable."
               : "L'écart n'est pas significatif : il peut très bien venir du hasard. Ne déployez pas la variante sur cette seule base ; poursuivez le test jusqu'à la taille d'échantillon calculée."}
           </p>
-          <ToolActions summary={`Test A/B : ${fmt(sig.pA * 100, 2)} % → ${fmt(sig.pB * 100, 2)} %, valeur p ${fmt(sig.pValue, 3)}. Échantillon recommandé : ${Number.isFinite(size) ? fmt(size) : "—"} visiteurs par variante.`} subject={`Mon test A/B est-il fiable ? (p = ${fmt(sig.pValue, 3)})`} cta="Faire relire mon test A/B" />
+          <ToolActions
+            summary={`Test A/B : ${fmt(sig.pA * 100, 2)} % → ${fmt(sig.pB * 100, 2)} %, valeur p ${fmt(sig.pValue, 3)}. Échantillon recommandé : ${Number.isFinite(size) ? fmt(size) : "—"} visiteurs par variante.`}
+            subject={`Mon test A/B est-il fiable ? (p = ${fmt(sig.pValue, 3)})`}
+            cta="Faire relire mon test A/B"
+            report={[
+              "Analyse du test A/B",
+              `Taux de conversion de référence : ${fmt(base, 2)} % · amélioration minimale : ${fmt(lift, 1)} % relatif`,
+              `Échantillon recommandé : ${Number.isFinite(size) ? fmt(size) : "—"} visiteurs par variante`,
+              `Variante A : ${fmt(nA)} visiteurs · ${fmt(cA)} conversions · ${fmt(sig.pA * 100, 2)} %`,
+              `Variante B : ${fmt(nB)} visiteurs · ${fmt(cB)} conversions · ${fmt(sig.pB * 100, 2)} %`,
+              `Écart relatif : ${Number.isFinite(sig.lift) ? fmt(sig.lift * 100, 1) : "—"} % · valeur p : ${fmt(sig.pValue, 3)}`,
+              sig.pValue < 0.05 ? "Conclusion : écart statistiquement significatif au seuil de 5 %, sous réserve du protocole et de la taille d'échantillon." : "Conclusion : écart non significatif au seuil de 5 % ; poursuivre le test jusqu'à l'échantillon prévu.",
+            ].join("\n")}
+          />
         </div>
       ) : <p className="muted">Vérifiez que les conversions ne dépassent pas les visiteurs.</p>}
     </div>

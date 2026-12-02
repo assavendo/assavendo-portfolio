@@ -54,3 +54,8 @@ test("SEO : entités HTML décodées", () => {
   const r = analyzeSeo("<html lang=fr><head><title>Un titre assez long pour le test</title><meta name=description content=\"L&#39;été &amp; la mer\"></head><body><h1>x</h1></body></html>", "https://exemple.fr/");
   assert.equal(r.description, "L'été & la mer");
 });
+test("Rapports d'outils : taille normalisée pour le formulaire", async () => {
+  const { normalizeToolReport, TOOL_REPORT_MAX_LENGTH } = await import("../lib/tool-report.ts");
+  assert.equal(normalizeToolReport("  test  "), "test");
+  assert.ok(normalizeToolReport("x".repeat(5000)).length <= TOOL_REPORT_MAX_LENGTH + 120);
+});

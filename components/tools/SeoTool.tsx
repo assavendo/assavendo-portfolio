@@ -34,7 +34,27 @@ export default function SeoTool() {
               <li key={k}><span className={`badge ${i.level === "critique" ? "b-fail" : levelClass(i.level)}`}>{i.level}</span><div><strong>{i.text}</strong><p>{i.fix}</p></div></li>
             ))}</ul>
           )}
-          <ToolActions summary={`Analyse SEO de ${data.url} : ${data.score}/100. ${data.issues.length} point(s) à corriger : ${data.issues.map((i) => i.text).join(" ; ")}`} subject={`Résultat de l'analyse SEO (${data.score}/100) pour ${data.url}`} cta="Faire corriger ma page" />
+          <ToolActions
+            summary={`Analyse SEO de ${data.url} : ${data.score}/100. ${data.issues.length} point(s) à corriger : ${data.issues.map((i) => i.text).join(" ; ")}`}
+            subject={`Résultat de l'analyse SEO (${data.score}/100) pour ${data.url}`}
+            cta="Faire corriger ma page"
+            report={[
+              `Analyse SEO — ${data.url}`,
+              `Score : ${data.score}/100`,
+              `Titre : ${data.title ?? "absent"}`,
+              `Meta description : ${data.description ?? "absente"}`,
+              `Canonical : ${data.canonical ?? "absente"}`,
+              `Langue : ${data.lang ?? "non déclarée"}`,
+              `H1 : ${data.h1.length}`,
+              `Images sans alt : ${data.images.missingAlt}/${data.images.total}`,
+              `Liens internes : ${data.links.internal}`,
+              `Open Graph : ${data.openGraph ? "présent" : "absent"} · JSON-LD : ${data.jsonLd ? "présent" : "absent"}`,
+              `Viewport : ${data.viewport ? "présente" : "absente"}`,
+              data.issues.length
+                ? "Corrections détectées :\n" + data.issues.map((i) => `[${i.level}] ${i.text} — ${i.fix}`).join("\n")
+                : "Corrections détectées : aucune sur les points contrôlés.",
+            ].join("\n")}
+          />
         </div>
       ) : null}
     </div>

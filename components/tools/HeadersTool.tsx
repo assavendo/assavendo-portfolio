@@ -21,7 +21,18 @@ export default function HeadersTool() {
                 <div><strong>{c.label}</strong><p>{c.why}</p>{c.found ? <p><code>{c.found}</code></p> : null}{c.fix ? <p><strong>Correction :</strong> <code>{c.fix}</code></p> : null}</div></li>
             ))}
           </ul>
-          <ToolActions summary={`En-têtes de sécurité de ${data.url} : note ${data.grade} (${data.score}/100). À corriger : ${data.checks.filter((c) => c.status !== "ok").map((c) => c.label).join(", ") || "rien"}.`} subject={`Résultat des en-têtes de sécurité (note ${data.grade}) pour ${data.url}`} cta="Sécuriser mon site" />
+          <ToolActions
+            summary={`En-têtes de sécurité de ${data.url} : note ${data.grade} (${data.score}/100). À corriger : ${data.checks.filter((c) => c.status !== "ok").map((c) => c.label).join(", ") || "rien"}.`}
+            subject={`Résultat des en-têtes de sécurité (note ${data.grade}) pour ${data.url}`}
+            cta="Sécuriser mon site"
+            report={[
+              `En-têtes de sécurité — ${data.url}`,
+              `Note : ${data.grade} (${data.score}/100)`,
+              `Redirections : ${data.redirects.join(" → ") || "aucune détectée"}`,
+              "Contrôles :",
+              ...data.checks.map((c) => `[${c.status}] ${c.label}${c.found ? ` — trouvé : ${c.found}` : ""}${c.fix ? ` — correction : ${c.fix}` : ""}`),
+            ].join("\n")}
+          />
         </div>
       ) : null}
     </div>
