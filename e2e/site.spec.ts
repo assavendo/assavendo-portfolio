@@ -83,7 +83,7 @@ test("rapport d'outil : le bouton de correction préremplit le formulaire sans l
     );
   });
   await page.reload();
-  await expect(page.getByRole("status", { name: "" }).filter({ hasText: "rapport de l’outil" })).toBeVisible();
+  await expect(page.getByText("Le rapport de l’outil a été joint automatiquement à votre demande.", { exact: true })).toBeVisible();
   const message = page.getByLabel("Votre besoin");
   await expect(message).toContainText("Analyse SEO — https://exemple.fr");
   await expect(page).not.toHaveURL(/rapport|JSON-LD/);
