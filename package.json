@@ -15,7 +15,8 @@
     "check": "node --experimental-strip-types scripts/generate-seed.ts --check && node --experimental-strip-types scripts/generate-taxonomy.ts --check",
     "test:db": "bash scripts/test-db.sh",
     "e2e": "playwright test",
-    "verify": "npm run lint && npm run typecheck && npm test && npm run check && npm run build"
+    "verify": "npm run lint && npm run typecheck && npm test && npm run check && npm run build",
+    "check:catalogue:remote": "node --experimental-strip-types scripts/check-catalogue-parity.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.0",
