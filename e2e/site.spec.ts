@@ -102,7 +102,7 @@ test("rapport d'outil : le bouton de correction transmet le résultat au formula
   await page.goto("/problemes/site-invisible-sur-google");
   await page.getByLabel("Adresse de la page à analyser").fill("exemple.fr/ma-page");
   await page.getByRole("button", { name: "Lancer l'analyse" }).click();
-  await expect(page.getByRole("button", { name: "Faire corriger ma page" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Faire corriger ma page" })).toBeVisible();
   await page.getByRole("link", { name: "Faire corriger ma page" }).click();
 
   await expect(page).toHaveURL(/\/contact\?sujet=/);
