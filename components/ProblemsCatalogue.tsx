@@ -26,10 +26,10 @@ export async function ProblemsCatalogue({ searchParams, home = false }: { search
       <section className={home ? "hero" : "section"}>
         <div className="wrap">
           <p className="eyebrow">{home ? "Développement web full-stack" : "Catalogue des problèmes web"}</p>
-          <h1>{home ? "Des problèmes techniques expliqués clairement, puis traités jusqu'à la vérification." : "Problèmes web : symptômes, causes et corrections"}</h1>
+          <h1>{home ? "Un problème concret. Une analyse technique. Une correction vérifiée." : "Problèmes web : symptômes, causes et corrections"}</h1>
           <p className="lede" style={{ maxWidth: "78ch" }}>
             {home
-              ? "Assavendo intervient sur des sites, applications, boutiques et outils métier. Chaque fiche part d'un problème concret, décrit les causes possibles, précise le travail à réaliser et indique comment vérifier le résultat."
+              ? "Assavendo intervient sur des sites, applications web, e-commerce et outils métier. Chaque fiche part d'un symptôme réel : ce que l'utilisateur observe, ce que le code ou l'infrastructure révèle, la correction à appliquer et la manière de vérifier qu'elle tient dans le temps."
               : "Une fiche ne sert pas à vendre une promesse générique. Elle décrit ce que vous pouvez observer, ce qu'il faut contrôler, les corrections possibles et les éléments à vérifier avant de considérer le problème comme traité."}
           </p>
 
@@ -85,14 +85,14 @@ export async function ProblemsCatalogue({ searchParams, home = false }: { search
                 <p className="eyebrow">Une démarche d'ingénierie</p>
                 <h2 id="method-home">Comprendre avant de modifier</h2>
                 <p className="muted" style={{ maxWidth: "72ch" }}>
-                  Lecture du code et de l'infrastructure concernés, reproduction du problème, correction ciblée, tests puis vérification en conditions réelles. Les outils servent à confirmer les faits, pas à remplacer le diagnostic.
+                  Lecture du code et de l'infrastructure concernés, reproduction du problème, correction ciblée, tests de non-régression puis vérification en conditions réelles. Les outils servent à établir des faits et des mesures ; ils ne remplacent pas l'analyse du contexte.
                 </p>
               </div>
               <ol className="steps">
-                <li><h3>Observer</h3><p>Partir du comportement réel, des logs, des requêtes, du navigateur ou du parcours utilisateur concerné.</p></li>
-                <li><h3>Expliquer</h3><p>Identifier la cause racine et les dépendances avant de modifier le code.</p></li>
-                <li><h3>Corriger</h3><p>Appliquer le changement au bon niveau : interface, serveur, base, intégration ou infrastructure.</p></li>
-                <li><h3>Vérifier</h3><p>Rejouer le scénario, tester les cas limites et documenter ce qui a changé.</p></li>
+                <li><h3>Observer</h3><p>Partir du comportement réel : logs, requêtes, navigateur, données et parcours utilisateur selon le cas.</p></li>
+                <li><h3>Expliquer</h3><p>Identifier la cause racine, les dépendances et les effets de bord possibles avant de modifier le code.</p></li>
+                <li><h3>Corriger</h3><p>Appliquer le changement au bon niveau : interface, serveur, base de données, intégration ou infrastructure.</p></li>
+                <li><h3>Vérifier</h3><p>Rejouer le scénario initial, tester les cas limites et documenter ce qui a été modifié et vérifié.</p></li>
               </ol>
             </div>
           </section>
