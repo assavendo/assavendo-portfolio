@@ -80,7 +80,7 @@ test("menu mobile : Échap le referme", async ({ page, isMobile }) => {
 
 test("les problèmes sont l'accueil et les services restent accessibles par le menu", async ({ page, isMobile }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Des problèmes techniques");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Un problème concret. Une analyse technique. Une correction vérifiée.");
   if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
   await page.getByText("Services & solutions", { exact: true }).first().click();
   await page.getByRole("link", { name: "Problèmes web" }).last().click();
