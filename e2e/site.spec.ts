@@ -69,24 +69,47 @@ test("les catégories physiques ne sont plus exposées dans le catalogue public"
   }
 });
 
-test("rapport d'outil : le bouton de correction préremplit le formulaire sans l'exposer dans l'URL", async ({ page }) => {
-  await page.goto("/contact");
-  await page.evaluate(() => {
-    sessionStorage.setItem(
-      "assavendo:tool-report",
-      JSON.stringify({
-        version: 1,
-        createdAt: Date.now(),
-        subject: "Résultat du test SEO (94/100) pour https://exemple.fr",
-        report: "Analyse SEO — https://exemple.fr\nScore : 94/100\nCorrections : description trop longue ; JSON-LD absent",
+test("rapport d'outil : le bouton de correction transmet le résultat au formulaire sans l'exposer dans l'URL", async ({ page }) => {
+  await page.route("**/api/tools/seo", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        url: "https://exemple.fr/ma-page",
+        status: 200,
+        truncated: false,
+        score: 94,
+        title: "Une page de test",
+        description: "Description de test suffisamment longue pour le contrôle.",
+        canonical: "https://exemple.fr/ma-page",
+        lang: "fr",
+        robots: null,
+        h1: ["Une page de test"],
+        headings: { h2: 2, h3: 1 },
+        images: { total: 3, missingAlt: 1 },
+        links: { internal: 8, external: 2 },
+        openGraph: true,
+        jsonLd: false,
+        viewport: true,
+        wordCount: 620,
+        issues: [
+          { level: "conseil", text: "Aucune donnée structurée JSON-LD.", fix: "Ajouter le balisage adapté." },
+        ],
       }),
-    );
+    });
   });
-  await page.reload();
+
+  await page.goto("/problemes/site-invisible-sur-google");
+  await page.getByLabel("Adresse de la page à analyser").fill("exemple.fr/ma-page");
+  await page.getByRole("button", { name: "Lancer l'analyse" }).click();
+  await expect(page.getByRole("button", { name: "Faire corriger ma page" })).toBeVisible();
+  await page.getByRole("link", { name: "Faire corriger ma page" }).click();
+
+  await expect(page).toHaveURL(/\/contact\?sujet=/);
+  await expect(page).not.toHaveURL(/JSON-LD|Analyse%20SEO|rapport=/);
   await expect(page.getByText("Le rapport de l’outil a été joint automatiquement à votre demande.", { exact: true })).toBeVisible();
-  const message = page.getByLabel("Votre besoin");
-  await expect(message).toContainText("Analyse SEO — https://exemple.fr");
-  await expect(page).not.toHaveURL(/rapport|JSON-LD/);
+  await expect(page.getByLabel("Votre besoin")).toContainText("Analyse SEO — https://exemple.fr/ma-page");
+  await expect(page.getByLabel("Votre besoin")).toContainText("[conseil] Aucune donnée structurée JSON-LD.");
 });
 
 test("formulaire de contact : la saisie est conservée après une erreur", async ({ page }) => {
