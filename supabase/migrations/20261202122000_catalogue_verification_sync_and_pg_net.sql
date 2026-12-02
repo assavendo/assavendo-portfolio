@@ -111,11 +111,11 @@ where p.slug = v.slug
 
 -- Supabase recommande d'enregistrer pg_net hors du schéma public pour éviter son exposition inutile.
 -- Le garde évite de casser le PostgreSQL jetable de CI, qui ne fournit pas toujours pg_net.
-do $
+do $pg_net_move$
 begin
   if exists (select 1 from pg_extension where extname = 'pg_net') then
     alter extension pg_net set schema extensions;
   end if;
-end $;
+end $pg_net_move$;
 
 commit;
