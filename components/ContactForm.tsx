@@ -17,7 +17,6 @@ const TYPES = ["Site vitrine ou refonte", "Boutique en ligne et paiements", "Sé
 export function ContactForm({ defaultMessage = "" }: { defaultMessage?: string }) {
   const [state, action, pending] = useActionState(submitContact, initial);
   const [message, setMessage] = useState(defaultMessage);
-  const [reportAttached, setReportAttached] = useState(false);
   const v = state.values ?? {};
 
   useEffect(() => {
@@ -43,7 +42,6 @@ export function ContactForm({ defaultMessage = "" }: { defaultMessage?: string }
         report,
       ].filter(Boolean).join("\n\n");
       setMessage(attached);
-      setReportAttached(true);
     } catch {
       // Certains navigateurs peuvent désactiver sessionStorage ; le formulaire reste utilisable.
     }
@@ -65,7 +63,6 @@ export function ContactForm({ defaultMessage = "" }: { defaultMessage?: string }
       <label className="field full">Type de projet (facultatif)
         <select className="input" name="projectType" defaultValue={v.projectType ?? ""}><option value="">Je ne sais pas encore</option>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>
       </label>
-      {reportAttached ? <p className="muted small full" role="status">Le rapport de l’outil a été joint automatiquement à votre demande. Vous pouvez le modifier avant l’envoi.</p> : null}
       <label className="field full">Votre besoin<textarea className="input" name="message" value={message} onChange={(e) => setMessage(e.target.value)} required minLength={12} maxLength={4000} placeholder="Décrivez la situation, ce que vous observez et ce que cela vous coûte." /></label>
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <Turnstile className="full" resetKey={state} />
