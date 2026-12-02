@@ -63,10 +63,11 @@ export default async function ProblemPage({ params }: { params: Promise<{ slug: 
               </section>
             ) : null}
             {p.what_we_do ? (
-              <section id="solution" className="block"><h2>Ce que fait Assavendo</h2><p>{p.what_we_do}</p>
+              <section id="solution" className="block"><h2>Méthode appliquée</h2><p>{p.what_we_do}</p>
                 {p.deliverables.length ? <><h3 style={{ marginTop: "1.4rem" }}>Ce que vous recevez</h3><ul className="deliverables">{p.deliverables.map((d) => <li key={d}>{d}</li>)}</ul></> : null}
               </section>
             ) : null}
+            {p.verification_test ? <section className="block"><h2>Test de vérification</h2><p>{p.verification_test}</p></section> : null}
             {p.outcome ? <section className="block"><h2>Le résultat attendu</h2><p>{p.outcome}</p><p className="muted small">C'est un objectif de travail, vérifié par une mesure avant et après l'intervention : ce n'est pas une garantie de résultat commercial.</p></section> : null}
             <section className="block">
               <div className="cta-band" style={{ padding: "1.6rem" }}><div><h2 style={{ fontSize: "1.4rem" }}>{hasTool ? "Le résultat vous inquiète ?" : "Ce problème vous concerne ?"}</h2><p>Décrivez votre cas : nous revenons vers vous personnellement, avec un premier avis clair.</p></div><Link href={contact} className="btn btn-signal">Demander un échange</Link></div>

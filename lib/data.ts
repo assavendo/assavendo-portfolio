@@ -25,7 +25,7 @@ function fromLocal(): { domains: Domain[]; problems: Problem[] } {
   const problems: Problem[] = seedProblems.map((p) => ({
     id: p.slug, slug: p.slug, domain_id: p.domain, title: p.title, hook: p.hook, who: p.who, symptom: p.symptom, cost: p.cost, cause: p.cause,
     what_we_do: p.what_we_do, deliverables: p.deliverables, outcome: p.outcome, stack: p.stack, audiences: p.audiences, format: p.format,
-    tool_key: p.tool_key ?? null, tool_intro: p.tool_intro ?? "", cover_url: null, cover_alt: "", cover_credit: null, status: "published",
+    tool_key: p.tool_key ?? null, tool_intro: p.tool_intro ?? "", verification_test: p.verification_test ?? "", cover_url: p.cover_url ?? null, cover_alt: p.cover_alt ?? "", cover_credit: p.cover_credit ?? null, status: "published",
     featured: !!p.featured, sort: p.sort, published_at: null, seo_title: null, seo_description: null, updated_at: new Date(0).toISOString(),
     domains: (({ name, slug }) => ({ name, slug }))(seedDomains.find((d) => d.slug === p.domain)!),
   }));
