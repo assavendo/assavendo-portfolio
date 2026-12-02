@@ -78,7 +78,7 @@ test("rapport d'outil : le bouton de correction préremplit le formulaire sans l
         version: 1,
         createdAt: Date.now(),
         subject: "Résultat du test SEO (94/100) pour https://exemple.fr",
-        report: "Analyse SEO — https://exemple.fr\\nScore : 94/100\\nCorrections : description trop longue ; JSON-LD absent",
+        report: "Analyse SEO — https://exemple.fr\nScore : 94/100\nCorrections : description trop longue ; JSON-LD absent",
       }),
     );
   });
