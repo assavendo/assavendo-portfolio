@@ -1,7 +1,11 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const pages = ["/", "/services", "/categorie/electronique", "/categorie/smartphones", "/numerique", "/promotions", "/aide", "/problemes", "/problemes/site-invisible-sur-google", "/offres", "/methode", "/contact", "/boutique", "/conditions-de-vente"];
+const pages = [
+  "/", "/services", "/categorie/logiciels", "/categorie/electronique", "/categorie/smartphones",
+  "/numerique", "/promotions", "/aide", "/problemes", "/problemes/site-invisible-sur-google",
+  "/offres", "/methode", "/contact", "/boutique", "/conditions-de-vente",
+];
 
 for (const path of pages) {
   test(`accessibilité (axe) : ${path}`, async ({ page }) => {
@@ -12,7 +16,7 @@ for (const path of pages) {
 }
 
 test("canoniques propres à chaque page, jamais localhost", async ({ page }) => {
-  for (const path of ["/", "/services", "/boutique", "/aide", "/categorie/electronique", "/problemes", "/contact", "/offres", "/mentions-legales", "/conditions-de-vente", "/problemes/site-invisible-sur-google"]) {
+  for (const path of ["/", "/services", "/boutique", "/aide", "/categorie/logiciels", "/problemes", "/contact", "/offres", "/mentions-legales", "/conditions-de-vente", "/problemes/site-invisible-sur-google"]) {
     await page.goto(path);
     const href = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(href, path).toBe(`https://example.com${path === "/" ? "" : path}`);
@@ -20,27 +24,37 @@ test("canoniques propres à chaque page, jamais localhost", async ({ page }) => 
 });
 
 test("icônes, manifeste et aperçu de partage existent", async ({ request }) => {
-  for (const url of ["/icon.svg", "/apple-icon", "/manifest.webmanifest", "/opengraph-image", "/robots.txt", "/sitemap.xml"]) expect((await request.get(url)).status(), url).toBe(200);
+  for (const url of ["/icon.svg", "/apple-icon", "/manifest.webmanifest", "/opengraph-image", "/robots.txt", "/sitemap.xml"]) {
+    expect((await request.get(url)).status(), url).toBe(200);
+  }
 });
 
-test("badge « Outil à tester » : présent si et seulement si l'outil s'affiche sur la fiche", async ({ page }) => {
-  await page.goto("/problemes");
-  const cards = page.locator("article.card");
-  const n = await cards.count();
-  expect(n).toBeGreaterThan(0);
-  for (let i = 0; i < n; i++) {
-    const card = cards.nth(i);
+test("badge « Outil à tester » : cohérent avec le format de la fiche", async ({ page }) => {
+  for (const [format, expectedBadge] of [["tool", true], ["study", false]] as const) {
+    await page.goto(`/problemes?format=${format}`);
+    const card = page.locator("article.card").first();
+    await expect(card).toBeVisible();
     const badge = (await card.locator(".tag-tool").count()) > 0;
+    expect(badge, format).toBe(expectedBadge);
     const href = await card.locator("h3 a").getAttribute("href");
+    expect(href, format).toBeTruthy();
     await page.goto(href!);
-    expect((await page.locator("#outil").count()) > 0, href!).toBe(badge);
-    await page.goto("/problemes");
+    expect((await page.locator("#outil").count()) > 0, href!).toBe(expectedBadge);
   }
 });
 
 test("aucun numéro dans les adresses du catalogue", async ({ page }) => {
   await page.goto("/problemes");
-  for (const href of await page.locator("article.card h3 a").evaluateAll((a) => a.map((x) => x.getAttribute("href") ?? ""))) expect(href).not.toMatch(/\/p\d{1,3}-/);
+  for (const href of await page.locator("article.card h3 a").evaluateAll((a) => a.map((x) => x.getAttribute("href") ?? ""))) {
+    expect(href).not.toMatch(/\/p\d{1,3}-/);
+  }
+});
+
+test("les catégories physiques ne sont plus exposées dans le catalogue public", async ({ page }) => {
+  for (const path of ["/categorie/electronique", "/categorie/smartphones"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page introuvable");
+  }
 });
 
 test("formulaire de contact : la saisie est conservée après une erreur", async ({ page }) => {
@@ -64,12 +78,12 @@ test("menu mobile : Échap le referme", async ({ page, isMobile }) => {
   await expect(page.getByRole("button", { name: "Menu" })).toBeFocused();
 });
 
-test("la boutique est l'accueil et les services restent accessibles par le menu", async ({ page, isMobile }) => {
+test("les problèmes sont l'accueil et les services restent accessibles par le menu", async ({ page, isMobile }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Des produits clairs");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Des problèmes techniques");
   if (isMobile) await page.getByRole("button", { name: "Menu" }).click();
   await page.getByText("Services & solutions", { exact: true }).first().click();
-  await page.getByRole("link", { name: "Problèmes résolus" }).first().click();
+  await page.getByRole("link", { name: "Problèmes web" }).last().click();
   await expect(page).toHaveURL(/\/problemes$/);
 });
 

@@ -43,8 +43,10 @@ export const getVariants = unstable_cache(async (): Promise<Variant[]> => {
 
 export type Catalog = { products: Product[]; categories: Category[]; brands: Brand[]; variants: Variant[] };
 export async function getCatalog(): Promise<Catalog> {
-  const [products, categories, brands, variants] = await Promise.all([getPublishedProducts(), getCategories(), getBrands(), getVariants()]);
-  return { products, categories, brands, variants };
+  const [products, allCategories, brands, variants] = await Promise.all([getPublishedProducts(), getCategories(), getBrands(), getVariants()]);
+  const categories = allCategories.filter((c) => c.kind === "digital" || c.kind === "service");
+  const productIds = new Set(products.map((p) => p.id));
+  return { products, categories, brands, variants: variants.filter((v) => productIds.has(v.product_id)) };
 }
 
 export const families_ = (cats: Category[]) => cats.filter((c) => !c.parent_id).sort((a, b) => a.sort - b.sort);
