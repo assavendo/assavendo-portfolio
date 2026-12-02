@@ -53,7 +53,7 @@ for (const d of domains) {
 for (const p of problems) {
   out.push(`insert into public.problems (slug, domain_id, title, hook, who, symptom, cost, cause, what_we_do, deliverables, outcome, stack, audiences, format, tool_key, tool_intro, verification_test, cover_url, cover_alt, cover_credit, status, featured, sort, published_at)
 values (${q(p.slug)}, ${dom(p.domain)}, ${q(p.title)}, ${q(p.hook)}, ${q(p.who)}, ${q(p.symptom)}, ${q(p.cost)}, ${q(p.cause)}, ${q(p.what_we_do)}, ${arr(p.deliverables)}, ${q(p.outcome)}, ${arr(p.stack)}, ${arr(p.audiences)}, '${p.format}', ${q(p.tool_key ?? null)}, ${q(p.tool_intro ?? "")}, ${q(p.verification_test ?? "")}, ${q(p.cover_url ?? null)}, ${q(p.cover_alt ?? "")}, ${q(p.cover_credit ?? null)}, 'published', ${p.featured ? "true" : "false"}, ${p.sort}, now())
-on conflict (slug) do nothing;`);
+on conflict (slug) do update set verification_test = excluded.verification_test, cover_url = excluded.cover_url, cover_alt = excluded.cover_alt, cover_credit = excluded.cover_credit;`);
 }
 
 for (const d of drafts) {
