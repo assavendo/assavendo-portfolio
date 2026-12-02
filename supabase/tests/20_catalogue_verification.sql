@@ -38,4 +38,12 @@ begin
   if short_count <> 0 then raise exception 'Tests de vérification trop courts : %', short_count; end if;
   if duplicate_count <> 0 then raise exception 'Tests de vérification dupliqués : %', duplicate_count; end if;
   if forbidden_count <> 0 then raise exception 'Anciens templates de vérification détectés : %', forbidden_count; end if;
+  if exists (select 1 from pg_extension where extname = 'pg_net')
+     and exists (
+       select 1
+       from pg_extension
+       where extname = 'pg_net'
+         and extnamespace::regnamespace::text = 'public'
+     )
+  then raise exception 'pg_net doit être installé hors du schéma public'; end if;
 end $catalogue$;
