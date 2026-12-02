@@ -22,7 +22,21 @@ export default function EmailAuthTool() {
       {error ? <p className="alert alert-err" role="alert" style={{ marginTop: "1rem" }}>{error}</p> : null}
       {data ? <div aria-live="polite"><Score value={data.score} label={`Authentification de ${data.domain}`} /><Block title="SPF : qui a le droit d'envoyer en votre nom" part={data.spf} /><Block title="DMARC : que faire des messages qui échouent" part={data.dmarc} />
         <Block title="DKIM : la signature de vos messages" part={{ record: data.dkim.found.map((f) => `${f.selector} → ${f.record}`).join("\n") || null, issues: [data.dkim.issue] }} />
-        <ToolActions summary={`Authentification e-mail de ${data.domain} : note ${data.score}/100. SPF : ${data.spf.record ?? "absent"}. DMARC : ${data.dmarc.record ?? "absent"}. DKIM : ${data.dkim.issue.text}`} subject={`Résultat du test SPF/DMARC/DKIM (${data.score}/100) pour ${data.domain}`} cta="Faire corriger mon e-mail" /></div> : null}
+        <ToolActions
+          summary={`Authentification e-mail de ${data.domain} : note ${data.score}/100. SPF : ${data.spf.record ?? "absent"}. DMARC : ${data.dmarc.record ?? "absent"}. DKIM : ${data.dkim.issue.text}`}
+          subject={`Résultat du test SPF/DMARC/DKIM (${data.score}/100) pour ${data.domain}`}
+          cta="Faire corriger mon e-mail"
+          report={[
+            `Authentification e-mail — ${data.domain}`,
+            `Score : ${data.score}/100`,
+            `SPF : ${data.spf.record ?? "absent"}`,
+            ...data.spf.issues.map((i) => `SPF [${i.level}] ${i.text}${i.fix ? ` — ${i.fix}` : ""}`),
+            `DMARC : ${data.dmarc.record ?? "absent"}`,
+            ...data.dmarc.issues.map((i) => `DMARC [${i.level}] ${i.text}${i.fix ? ` — ${i.fix}` : ""}`),
+            `DKIM : ${data.dkim.found.map((f) => `${f.selector} → ${f.record}`).join(" ; ") || "aucun sélecteur trouvé"}`,
+            `DKIM [${data.dkim.issue.level}] ${data.dkim.issue.text}${data.dkim.issue.fix ? ` — ${data.dkim.issue.fix}` : ""}`,
+          ].join("\\n")}
+        /></div> : null}
     </div>
   );
 }
