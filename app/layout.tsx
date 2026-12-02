@@ -10,8 +10,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Assavendo — Développement web et produits numériques", template: "%s — Assavendo" },
   description: "Assavendo développe, corrige et maintient des sites, applications et outils métier, et propose une sélection de produits numériques.",
-  openGraph: { type: "website", locale: "fr_FR", siteName: "Assavendo" },
-  twitter: { card: "summary_large_image" },
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    siteName: "Assavendo",
+    title: "Problèmes web, développement full-stack et solutions numériques",
+    description: "Catalogue de problèmes web : symptômes, causes, corrections et vérifications. Assavendo intervient sur le front-end, le back-end et les intégrations.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Problèmes web, développement full-stack et solutions numériques",
+    description: "Catalogue de problèmes web : symptômes, causes, corrections et vérifications. Assavendo intervient sur le front-end, le back-end et les intégrations.",
+  },
 };
 export const viewport: Viewport = {
   width: "device-width",
@@ -28,6 +38,32 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="fr">
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  name: "Assavendo",
+                  url: siteUrl,
+                },
+                {
+                  "@type": "WebSite",
+                  name: "Assavendo",
+                  url: siteUrl,
+                  inLanguage: "fr-FR",
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target: siteUrl + "/problemes?q={search_term_string}",
+                    "query-input": "required name=search_term_string",
+                  },
+                },
+              ],
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <a className="skip" href="#contenu">Aller au contenu</a>
         <Header families={families} />
         <main id="contenu">{children}</main>
