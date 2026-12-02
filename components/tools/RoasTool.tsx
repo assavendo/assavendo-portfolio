@@ -33,7 +33,23 @@ export default function RoasTool() {
           <div className="table-scroll"><table className="tbl"><thead><tr><th>ROAS obtenu</th><th>Ventes</th><th>Chiffre d'affaires</th><th>Résultat après publicité</th></tr></thead><tbody>
             {r.scenarios.map((x) => <tr key={x.roas}><td>{fmt(x.roas, 1)}</td><td>{fmt(x.sales)}</td><td>{money(x.revenue)}</td><td style={{ color: x.profit >= 0 ? "var(--ok)" : "var(--fail)", fontWeight: 650 }}>{money(x.profit)}</td></tr>)}
           </tbody></table></div>
-          <ToolActions summary={`Rentabilité publicitaire : marge par commande ${money(r.unitMargin)}, ROAS minimal ${r.breakevenRoas ? fmt(r.breakevenRoas, 2) : "non atteignable"}, coût maximal par vente ${money(r.maxCpa)} (budget ${money(s.monthlyBudget)}/mois).`} subject={`Rentabilité de mon budget publicitaire (ROAS minimal ${r.breakevenRoas ? fmt(r.breakevenRoas, 2) : "non atteignable"})`} cta="Faire analyser mes campagnes" />
+          <ToolActions
+            summary={`Rentabilité publicitaire : marge par commande ${money(r.unitMargin)}, ROAS minimal ${r.breakevenRoas ? fmt(r.breakevenRoas, 2) : "non atteignable"}, coût maximal par vente ${money(r.maxCpa)} (budget ${money(s.monthlyBudget)}/mois).`}
+            subject={`Rentabilité de mon budget publicitaire (ROAS minimal ${r.breakevenRoas ? fmt(r.breakevenRoas, 2) : "non atteignable"})`}
+            cta="Faire analyser mes campagnes"
+            report={[
+              "Simulation de rentabilité publicitaire",
+              `Prix de vente TTC : ${money(s.price)}`,
+              `Coût produit : ${money(s.productCost)} · Livraison : ${money(s.shipping)}`,
+              `Frais de paiement : ${s.paymentFeePct}% + ${money(s.paymentFeeFixed)}`,
+              `Taux de retour : ${s.returnRatePct}% · Budget mensuel : ${money(s.monthlyBudget)}`,
+              `Marge moyenne par commande : ${money(r.unitMargin)}`,
+              `ROAS minimal : ${r.breakevenRoas ? fmt(r.breakevenRoas, 2) : "non atteignable"}`,
+              `Coût maximal par vente : ${money(r.maxCpa)}`,
+              "Scénarios :",
+              ...r.scenarios.map((x) => `ROAS ${fmt(x.roas, 1)} → ${fmt(x.sales)} ventes · CA ${money(x.revenue)} · résultat après publicité ${money(x.profit)}`),
+            ].join("\\n")}
+          />
         </div>
       ) : <p className="muted">Renseignez tous les champs pour voir le résultat.</p>}
     </div>
