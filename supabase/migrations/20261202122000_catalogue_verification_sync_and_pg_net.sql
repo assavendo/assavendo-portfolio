@@ -109,12 +109,22 @@ from (values
 where p.slug = v.slug
   and p.status = 'published';
 
--- Supabase recommande d'enregistrer pg_net hors du schéma public pour éviter son exposition inutile.
--- Le garde évite de casser le PostgreSQL jetable de CI, qui ne fournit pas toujours pg_net.
+-- pg_net est non-relocatable : Supabase recommande de le recréer dans extensions.
+-- On ne touche à l'extension que si elle existe et qu'aucune requête n'est en attente.
+-- Les réponses stockées sont un cache éphémère de pg_net ; le déplacement les recrée à zéro.
 do $pg_net_move$
+declare
+  queued_count bigint := 0;
 begin
   if exists (select 1 from pg_extension where extname = 'pg_net') then
-    alter extension pg_net set schema extensions;
+    select count(*) into queued_count from net.http_request_queue;
+    if queued_count > 0 then
+      raise exception 'Déplacement pg_net refusé : % requête(s) encore en attente', queued_count;
+    end if;
+
+    drop extension pg_net;
+    create schema if not exists extensions;
+    create extension pg_net with schema extensions;
   end if;
 end $pg_net_move$;
 
