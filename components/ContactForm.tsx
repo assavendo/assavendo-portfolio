@@ -14,7 +14,7 @@ import {
 const initial: FormState = { ok: false, message: "" };
 const TYPES = ["Site vitrine ou refonte", "Boutique en ligne et paiements", "Sécurité ou conformité", "Automatisation ou IA", "Données et tableaux de bord", "Autre besoin"];
 
-export function ContactForm({ defaultMessage = "", fromTool = false }: { defaultMessage?: string; fromTool?: boolean }) {
+export function ContactForm({ defaultMessage = "" }: { defaultMessage?: string }) {
   const [state, action, pending] = useActionState(submitContact, initial);
   const [message, setMessage] = useState(defaultMessage);
   const [reportAttached, setReportAttached] = useState(false);
@@ -65,7 +65,6 @@ export function ContactForm({ defaultMessage = "", fromTool = false }: { default
       <label className="field full">Type de projet (facultatif)
         <select className="input" name="projectType" defaultValue={v.projectType ?? ""}><option value="">Je ne sais pas encore</option>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>
       </label>
-      {fromTool && !reportAttached ? <p className="muted small full" role="status">Le rapport de l’outil sera joint automatiquement à votre demande. Vous pouvez le modifier avant l’envoi.</p> : null}
       {reportAttached ? <p className="muted small full" role="status">Le rapport de l’outil a été joint automatiquement à votre demande. Vous pouvez le modifier avant l’envoi.</p> : null}
       <label className="field full">Votre besoin<textarea className="input" name="message" value={message} onChange={(e) => setMessage(e.target.value)} required minLength={12} maxLength={4000} placeholder="Décrivez la situation, ce que vous observez et ce que cela vous coûte." /></label>
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
