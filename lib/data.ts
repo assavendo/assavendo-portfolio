@@ -89,7 +89,7 @@ export const getPublishedProducts = unstable_cache(async (): Promise<Product[]> 
   if (!isSupabaseConfigured) return [];
   const { data, error } = await supabasePublic().from("products").select("*").eq("status", "published").order("published_at", { ascending: false });
   if (error) throw new DataUnavailable("produits", error);
-  return (data ?? []).filter(isCatalogProductReady) as Product[];
+  return (data ?? []).filter((p) => (p as Product).kind === "digital" || (p as Product).kind === "service").filter(isCatalogProductReady) as Product[];
 }, ["products"], { revalidate: 60, tags: ["products"] });
 
 export type ProductStats = { likes: number; shares: number; rating: number; reviews: number; verifiedReviews: number; comments: { id: string; parent_id: string | null; author_name: string; body: string; is_owner_reply: boolean; created_at: string }[]; reviewList: { id: string; author_name: string; rating: number; body: string; verified_purchase: boolean; created_at: string }[] };

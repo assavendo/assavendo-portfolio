@@ -1,115 +1,56 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getDomains, getPublishedProblems } from "@/lib/data";
-import { hasOperationalTool } from "@/lib/tool-keys";
+import { getPublishedProblems } from "@/lib/data";
 import { offers, steps } from "@/lib/site-content";
-import { siteUrl } from "@/lib/env";
-import { ProblemCard } from "@/components/ProblemCard";
-import { ToolRunner } from "@/components/ToolRunner";
 import { DomainArt } from "@/components/DomainArt";
-import { Faq } from "@/components/Faq";
 
 export const revalidate = 120;
-export const metadata: Metadata = { title: "Services et solutions", description: "Sites, boutiques, sécurité et automatisation : problèmes résolus, outils gratuits et missions sur devis.", alternates: { canonical: "/services" } };
+export const metadata: Metadata = {
+  title: "Services et solutions web",
+  description: "Développement, correction, sécurité, performance, e-commerce et automatisation : problèmes décrits, périmètre défini, résultats vérifiés.",
+  alternates: { canonical: "/services" },
+};
 
-export default async function ServicesHub() {
-  const [domains, problems] = await Promise.all([getDomains(), getPublishedProblems()]);
-  const featured = problems.filter((p) => p.featured).slice(0, 6);
+export default async function ServicesPage() {
+  const problems = await getPublishedProblems();
   const count = (slug: string) => problems.filter((p) => p.domains?.slug === slug).length;
-  const toolCount = problems.filter(hasOperationalTool).length;   // outils réellement opérationnels, jamais le simple format « tool »
-  const ld = { "@context": "https://schema.org", "@type": "Organization", name: "Assavendo", url: siteUrl, logo: `${siteUrl}/icon.svg` };
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+    <div>
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <p className="eyebrow">Sites, boutiques, sécurité, automatisation</p>
-            <h1>Les problèmes web qui coûtent des clients, <em>résolus pour de bon.</em></h1>
-            <p className="lede">Assavendo conçoit, répare et sécurise les sites, boutiques et outils de gestion des entreprises. Chaque problème décrit ici s'accompagne, quand c'est pertinent, d'un outil que vous pouvez essayer vous-même, sur vos propres données.</p>
-            <div className="hero-cta">
-              <Link className="btn btn-primary btn-lg" href="/contact?sujet=Demande%20de%20diagnostic">Demander un diagnostic <span className="arrow" aria-hidden="true">→</span></Link>
-              <Link className="btn btn-ghost btn-lg" href="/problemes">Découvrir les solutions</Link>
-            </div>
+            <p className="eyebrow">Développement web full-stack</p>
+            <h1>Diagnostiquer, corriger et vérifier un problème web.</h1>
+            <p className="lede">Assavendo intervient sur des sites, applications, boutiques et outils métier. Le travail commence par un problème concret, se poursuit par une analyse technique et se termine par des corrections testées et documentées.</p>
+            <div className="hero-actions"><Link className="btn btn-signal btn-lg" href="/contact?sujet=Demande%20de%20diagnostic">Demander un diagnostic</Link><Link className="btn btn-ghost btn-lg" href="/problemes">Voir les problèmes</Link></div>
           </div>
-          <div className="live" aria-labelledby="live-title">
-            <div className="live-head"><span id="live-title"><span className="dot" aria-hidden="true" />Test en direct : la sécurité de votre site</span></div>
-            <div className="live-body"><ToolRunner toolKey="headers" /></div>
-          </div>
+          <div className="hero-proof"><ul>
+            <li><b>Analyse du contexte</b><span>Code, données, intégrations, logs et comportement utilisateur selon le problème.</span></li>
+            <li><b>Changements regroupés</b><span>Les corrections liées sont traitées ensemble avant validation.</span></li>
+            <li><b>Résultat vérifié</b><span>Le scénario initial est rejoué et les limites restantes sont documentées.</span></li>
+          </ul></div>
         </div>
-      </section>
-
-      <section className="trust" aria-label="Ce que vous pouvez vérifier">
-        <div className="wrap"><ul>
-          <li><b>{toolCount} outil{toolCount > 1 ? "s" : ""} gratuit{toolCount > 1 ? "s" : ""}</b><span>Sans inscription, utilisables dès maintenant.</span></li>
-          <li><b>Rien n'est conservé</b><span>Ce que vous saisissez dans un outil n'est pas enregistré.</span></li>
-          <li><b>Réponse sous deux jours ouvrés</b><span>Un message personnel, pas un envoi automatique.</span></li>
-        </ul></div>
       </section>
 
       <section className="section" aria-labelledby="offres-titre">
         <div className="wrap">
-          <div className="section-head"><p className="eyebrow">Ce que nous faisons</p><h2 id="offres-titre">Quatre façons de nous confier un problème</h2><p className="muted">Chaque mission part d'un symptôme que vous observez et se termine par une vérification mesurée.</p></div>
+          <div className="section-head"><p className="eyebrow">Domaines d'intervention</p><h2 id="offres-titre">Les problèmes fréquents que nous traitons</h2><p className="muted">Chaque domaine regroupe des problèmes concrets et des corrections que l'on peut vérifier techniquement.</p></div>
           <div className="offers">
-            {offers.map((o) => (
-              <Link key={o.domain} href={`/problemes?domaine=${o.domain}`} className="offer">
-                <div className="offer-icon" style={{ overflow: "hidden", padding: 0 }}><DomainArt slug={o.domain} /></div>
-                <h3>{o.title}</h3><p>{o.text}</p>
-                <ul>{o.points.map((x) => <li key={x}>{x}</li>)}</ul>
-                <span className="more">Voir les problèmes liés ({count(o.domain)}) →</span>
-              </Link>
-            ))}
+            {offers.map((o) => <article key={o.domain} className="offer"><div className="offer-icon" style={{ overflow: "hidden", padding: 0 }}><DomainArt slug={o.domain} /></div><h3>{o.title}</h3><p>{o.text}</p><ul>{o.points.map((x) => <li key={x}>{x}</li>)}</ul><Link className="more" href={"/problemes?domaine="+o.domain}>Voir les fiches ({count(o.domain)}) →</Link></article>)}
           </div>
-          <p style={{ marginTop: "1.5rem" }}><Link href="/offres">Comment nous établissons une proposition →</Link></p>
         </div>
       </section>
 
-      {featured.length ? (
-        <section className="section" style={{ paddingTop: 0 }} aria-labelledby="feat-title">
-          <div className="wrap">
-            <div className="section-head"><p className="eyebrow">À explorer en premier</p><h2 id="feat-title">Des problèmes courants, expliqués simplement</h2></div>
-            <div className="cards">{featured.map((p) => <ProblemCard key={p.id} p={p} />)}</div>
-            <p style={{ marginTop: "1.5rem" }}><Link href="/problemes">Parcourir les {problems.length} problèmes →</Link></p>
-          </div>
-        </section>
-      ) : null}
-
-      <section className="section" style={{ background: "var(--surface-2)" }} aria-labelledby="methode-titre">
+      <section className="section-tight" aria-labelledby="methode-titre">
         <div className="wrap">
-          <div className="section-head"><p className="eyebrow">Notre méthode</p><h2 id="methode-titre">Du symptôme à la preuve, en quatre étapes</h2></div>
+          <div className="section-head"><p className="eyebrow">Méthode</p><h2 id="methode-titre">Du symptôme à une correction vérifiable</h2></div>
           <ol className="steps">{steps.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="dom-title">
-        <div className="wrap">
-          <div className="section-head"><h2 id="dom-title">Dix domaines d'intervention</h2><p className="muted">{problems.length} problème{problems.length > 1 ? "s" : ""} décrit{problems.length > 1 ? "s" : ""} aujourd'hui, dont {toolCount} avec un outil réel. Le catalogue grandit à mesure que de nouveaux cas sont rédigés et vérifiés : les domaines sans fiche publiée sont indiqués comme à venir.</p></div>
-          <div className="domain-list">
-            {domains.map((d) => {
-              const n = count(d.slug);
-              const inner = <><div className="d-art"><DomainArt slug={d.slug} /></div><strong>{d.name}</strong><span>{n ? `${n} problème${n > 1 ? "s" : ""}` : "À venir"}</span><p>{d.intro}</p></>;
-              return n ? <Link key={d.slug} href={`/problemes?domaine=${d.slug}`} className="domain-row">{inner}</Link> : <div key={d.slug} className="domain-row soon">{inner}</div>;
-            })}
-          </div>
-        </div>
+      <section className="section-tight">
+        <div className="wrap"><div className="cta-band"><div><h2>Votre problème n'est pas documenté ?</h2><p>Décrivez le symptôme, le contexte technique et ce qui a déjà été essayé. Nous partons de ces éléments pour cadrer le diagnostic.</p></div><Link className="btn btn-signal btn-lg" href="/contact?sujet=Demande%20de%20diagnostic">Décrire le problème</Link></div></div>
       </section>
-
-      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="faq-titre">
-        <div className="wrap">
-          <div className="section-head"><p className="eyebrow">Questions fréquentes</p><h2 id="faq-titre">Avant de nous écrire</h2></div>
-          <Faq limit={4} />
-          <p style={{ marginTop: "1.2rem" }}><Link href="/methode#questions">Toutes les questions →</Link></p>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="cta-band">
-            <div><h2>Votre situation n'est pas dans la liste ?</h2><p>La plupart des projets commencent par un symptôme : « les clients ne trouvent pas le site », « les paiements échouent », « tout prend trop de temps ». Décrivez-le, nous vous répondons personnellement.</p></div>
-            <Link className="btn btn-signal btn-lg" href="/contact">Écrire à Assavendo</Link>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
