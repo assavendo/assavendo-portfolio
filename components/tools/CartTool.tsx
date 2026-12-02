@@ -41,7 +41,7 @@ export default function CartTool() {
           `Paniers abandonnés : ${fmt(r.abandoned)}/mois`,
           `Récupération estimée : ${fmt(r.recoveredOrders)} commandes · ${money(r.recoveredRevenue)}/mois`,
           "Simulation indicative : le résultat réel doit être mesuré sur la boutique.",
-        ].join("\\n")}
+        ].join("\n")}
       /> : null}
       <p className="muted small" style={{ marginTop: "1rem" }}>Simulation arithmétique : le taux de récupération réel dépend de votre boutique et doit être mesuré.</p>
     </div>
