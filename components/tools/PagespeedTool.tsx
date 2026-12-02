@@ -40,9 +40,9 @@ export default function PagespeedTool() {
               ...data.metrics.map((m) => `${m.label} : ${m.display} [${word[m.rating]}]`),
               data.field?.inp ? `INP réel (Chrome) : ${data.field.inp.value} ms` : "INP réel : non disponible",
               data.opportunities.length
-                ? "Corrections prioritaires :\\n" + data.opportunities.map((o, i) => `${i + 1}. ${o.title} — ${o.detail}${o.savingsMs ? ` — gain estimé : ${(o.savingsMs / 1000).toFixed(1).replace(".", ",")} s` : ""}`).join("\\n")
+                ? "Corrections prioritaires :\n" + data.opportunities.map((o, i) => `${i + 1}. ${o.title} — ${o.detail}${o.savingsMs ? ` — gain estimé : ${(o.savingsMs / 1000).toFixed(1).replace(".", ",")} s` : ""}`).join("\n")
                 : "Corrections prioritaires : aucune détectée sur cette mesure.",
-            ].join("\\n")}
+            ].join("\n")}
           />
         </div>
       ) : null}
