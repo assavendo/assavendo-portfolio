@@ -39,7 +39,7 @@ export default function AbTool() {
               `Variante B : ${fmt(nB)} visiteurs · ${fmt(cB)} conversions · ${fmt(sig.pB * 100, 2)} %`,
               `Écart relatif : ${Number.isFinite(sig.lift) ? fmt(sig.lift * 100, 1) : "—"} % · valeur p : ${fmt(sig.pValue, 3)}`,
               sig.pValue < 0.05 ? "Conclusion : écart statistiquement significatif au seuil de 5 %, sous réserve du protocole et de la taille d'échantillon." : "Conclusion : écart non significatif au seuil de 5 % ; poursuivre le test jusqu'à l'échantillon prévu.",
-            ].join("\\n")}
+            ].join("\n")}
           />
         </div>
       ) : <p className="muted">Vérifiez que les conversions ne dépassent pas les visiteurs.</p>}
