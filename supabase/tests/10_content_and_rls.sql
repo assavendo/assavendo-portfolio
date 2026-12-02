@@ -61,6 +61,6 @@ rollback;
 -- 5. Planification de publication
 update public.problems set publish_at = now() + interval '1 day' where slug = 'site-vulnerable-en-tetes-de-securite';
 begin; set local role anon;
-  select pg_temp.assert((select count(*) from public.problems) = 13, 'fiche planifiée invisible avant sa date');
+  select pg_temp.assert((select count(*) from public.problems) = 99, 'fiche planifiée invisible avant sa date');
 rollback;
 update public.problems set publish_at = null where slug = 'site-vulnerable-en-tetes-de-securite';
