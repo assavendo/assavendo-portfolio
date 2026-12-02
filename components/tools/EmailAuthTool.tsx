@@ -35,7 +35,7 @@ export default function EmailAuthTool() {
             ...data.dmarc.issues.map((i) => `DMARC [${i.level}] ${i.text}${i.fix ? ` — ${i.fix}` : ""}`),
             `DKIM : ${data.dkim.found.map((f) => `${f.selector} → ${f.record}`).join(" ; ") || "aucun sélecteur trouvé"}`,
             `DKIM [${data.dkim.issue.level}] ${data.dkim.issue.text}${data.dkim.issue.fix ? ` — ${data.dkim.issue.fix}` : ""}`,
-          ].join("\\n")}
+          ].join("\n")}
         /></div> : null}
     </div>
   );
