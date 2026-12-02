@@ -47,7 +47,7 @@ export function ToolActions({
     <div className="tool-actions no-print">
       <Link
         className="btn btn-primary"
-        href={`/contact?sujet=${encodeURIComponent(subject)}&source=outil`}
+        href={`/contact?sujet=${encodeURIComponent(subject)}`}
         onClick={attachReport}
       >
         {cta}
