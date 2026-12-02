@@ -69,6 +69,26 @@ test("les catégories physiques ne sont plus exposées dans le catalogue public"
   }
 });
 
+test("rapport d'outil : le bouton de correction préremplit le formulaire sans l'exposer dans l'URL", async ({ page }) => {
+  await page.goto("/contact");
+  await page.evaluate(() => {
+    sessionStorage.setItem(
+      "assavendo:tool-report",
+      JSON.stringify({
+        version: 1,
+        createdAt: Date.now(),
+        subject: "Résultat du test SEO (94/100) pour https://exemple.fr",
+        report: "Analyse SEO — https://exemple.fr\\nScore : 94/100\\nCorrections : description trop longue ; JSON-LD absent",
+      }),
+    );
+  });
+  await page.reload();
+  await expect(page.getByRole("status", { name: "" }).filter({ hasText: "rapport de l’outil" })).toBeVisible();
+  const message = page.getByLabel("Votre besoin");
+  await expect(message).toContainText("Analyse SEO — https://exemple.fr");
+  await expect(page).not.toHaveURL(/rapport|JSON-LD/);
+});
+
 test("formulaire de contact : la saisie est conservée après une erreur", async ({ page }) => {
   await page.goto("/contact");
   await page.getByLabel("Nom", { exact: true }).fill("Awa Test");
