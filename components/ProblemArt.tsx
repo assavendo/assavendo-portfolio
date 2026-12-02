@@ -19,6 +19,7 @@ function Shell({ slug, title, children }: Props & { children: ReactNode }) {
   const tilt = (n.c % 17) - 8;
   return (
     <svg className="problem-art" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <title>{title}</title>
       <defs>
         <linearGradient id={`bg-${id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#06203a" />
