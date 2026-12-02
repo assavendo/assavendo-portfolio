@@ -21,13 +21,13 @@ export default async function ServicesPage() {
           <div>
             <p className="eyebrow">Développement web full-stack</p>
             <h1>Diagnostiquer, corriger et vérifier un problème web.</h1>
-            <p className="lede">Assavendo intervient sur des sites, applications, boutiques et outils métier. Le travail commence par un problème concret, se poursuit par une analyse technique et se termine par des corrections testées et documentées.</p>
+            <p className="lede">Assavendo intervient sur des sites, applications web, boutiques et outils métier. L'analyse couvre, selon le besoin, l'interface, le serveur, les API, la base de données, les intégrations et l'infrastructure. L'objectif est de corriger la cause du problème et de vérifier le comportement après intervention.</p>
             <div className="hero-actions"><Link className="btn btn-signal btn-lg" href="/contact?sujet=Demande%20de%20diagnostic">Demander un diagnostic</Link><Link className="btn btn-ghost btn-lg" href="/problemes">Voir les problèmes</Link></div>
           </div>
           <div className="hero-proof"><ul>
-            <li><b>Analyse du contexte</b><span>Code, données, intégrations, logs et comportement utilisateur selon le problème.</span></li>
-            <li><b>Changements regroupés</b><span>Les corrections liées sont traitées ensemble avant validation.</span></li>
-            <li><b>Résultat vérifié</b><span>Le scénario initial est rejoué et les limites restantes sont documentées.</span></li>
+            <li><b>Analyse du système</b><span>Code, données, API, configuration, intégrations, logs et parcours utilisateur selon le problème.</span></li>
+            <li><b>Corrections regroupées</b><span>Les changements liés sont traités dans un même lot afin de ne pas corriger un symptôme en laissant la cause intacte.</span></li>
+            <li><b>Validation technique</b><span>Le scénario initial est rejoué, les cas limites sont contrôlés et les limites restantes sont documentées.</span></li>
           </ul></div>
         </div>
       </section>

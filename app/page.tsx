@@ -3,7 +3,7 @@ import { ProblemsCatalogue } from "@/components/ProblemsCatalogue";
 
 export const metadata: Metadata = {
   title: "Problèmes web, développement full-stack et solutions numériques",
-  description: "Catalogue de problèmes web : symptômes, causes, corrections et méthode de vérification. Assavendo développe et maintient des sites, applications et outils métier.",
+  description: "Catalogue technique de problèmes web : symptômes, causes, corrections et vérifications. Assavendo intervient sur le front-end, le back-end, les données, les intégrations et l'infrastructure.",
   alternates: { canonical: "/" },
 };
 

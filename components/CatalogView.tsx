@@ -6,7 +6,7 @@ import type { AttrDef, Category } from "@/lib/types";
 
 const PAGE = 24;
 const SORTS: [SortKey, string][] = [["pertinence", "Pertinence"], ["nouveautes", "Nouveautés"], ["prix-asc", "Prix croissant"], ["prix-desc", "Prix décroissant"]];
-const KINDS = [["", "Tous"], ["physical", "Produits physiques"], ["digital", "Téléchargements"], ["service", "Services"]] as const;
+const KINDS = [["", "Tous"], ["digital", "Téléchargements"], ["service", "Services"]] as const;
 
 type Props = { catalog: Catalog; filters: Filters; basePath: string; category?: Category | null; page?: number; promoOnly?: boolean; title: string; intro?: string };
 
@@ -89,7 +89,7 @@ export function CatalogView({ catalog, filters, basePath, category, page = 1, pr
             <div className="cards pgrid">{shown.map((p) => <ProductCard key={p.id} p={p} variants={variants} />)}</div>
           ) : (
             <div className="empty">
-              {pool.length === 0 ? <><h2 style={{ fontSize: "1.4rem" }}>{promoOnly ? "Aucune promotion en ce moment" : "Le catalogue se remplit"}</h2><p>{promoOnly ? "Nous n'affichons une réduction que lorsqu'elle est réelle et vérifiable." : "Nous ne mettons en vente que des produits vérifiés, avec une fiche complète. Les premiers arrivent bientôt."}</p><Link className="btn btn-primary" href="/contact?sujet=Id%C3%A9e%20de%20produit">Proposer un produit ou un besoin</Link></>
+              {pool.length === 0 ? <><h2 style={{ fontSize: "1.4rem" }}>{promoOnly ? "Aucune promotion en ce moment" : "Le catalogue se remplit"}</h2><p>{promoOnly ? "Nous n'affichons une réduction que lorsqu'elle est réelle et vérifiable." : "Nous ne mettons en vente que des produits numériques et des services web dont la fiche est complète. Les autres familles restent masquées du catalogue public."}</p><Link className="btn btn-primary" href="/contact?sujet=Id%C3%A9e%20de%20produit">Proposer un produit ou un besoin</Link></>
                 : <><h2 style={{ fontSize: "1.4rem" }}>Aucun résultat</h2><p>Aucun produit ne correspond à ces critères. Retirez un filtre ou vérifiez l&apos;orthographe.</p>{hasFilters ? <Link className="btn btn-primary" href={basePath}>Réinitialiser les filtres</Link> : null}</>}
             </div>
           )}

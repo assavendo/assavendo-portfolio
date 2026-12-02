@@ -29,8 +29,8 @@ export async function ProblemsCatalogue({ searchParams, home = false }: { search
           <h1>{home ? "Un problème concret. Une analyse technique. Une correction vérifiée." : "Problèmes web : symptômes, causes et corrections"}</h1>
           <p className="lede" style={{ maxWidth: "78ch" }}>
             {home
-              ? "Assavendo intervient sur des sites, applications web, e-commerce et outils métier. Chaque fiche part d'un symptôme réel : ce que l'utilisateur observe, ce que le code ou l'infrastructure révèle, la correction à appliquer et la manière de vérifier qu'elle tient dans le temps."
-              : "Une fiche ne sert pas à vendre une promesse générique. Elle décrit ce que vous pouvez observer, ce qu'il faut contrôler, les corrections possibles et les éléments à vérifier avant de considérer le problème comme traité."}
+              ? "Assavendo documente et traite des problèmes rencontrés sur des sites, applications web, boutiques et outils métier. Chaque fiche part d'un symptôme observable, identifie les causes techniques probables, précise les corrections à envisager et indique comment vérifier le résultat."
+              : "Chaque fiche décrit un problème précis : ce que l'utilisateur voit, ce qu'il faut examiner dans le code et l'infrastructure, les corrections possibles et les contrôles à effectuer après intervention. Le diagnostic doit partir des faits, pas d'une hypothèse sur la technologie."}
           </p>
 
           <form className="filters" role="search" aria-label="Rechercher un problème">
@@ -70,7 +70,7 @@ export async function ProblemsCatalogue({ searchParams, home = false }: { search
           ) : (
             <div className="panel">
               <h2 style={{ fontSize: "1.3rem" }}>Aucun résultat</h2>
-              <p>Essayez un terme plus général ou décrivez directement votre situation. Le diagnostic peut partir du symptôme plutôt que du nom de la technologie.</p>
+              <p>Essayez un terme plus général ou décrivez directement votre situation. Un problème peut être diagnostiqué à partir de son comportement avant de connaître la cause exacte.</p>
               <Link className="btn btn-primary" href="/contact?sujet=Demande%20de%20diagnostic">Décrire le problème</Link>
             </div>
           )}
@@ -82,17 +82,17 @@ export async function ProblemsCatalogue({ searchParams, home = false }: { search
           <section className="section-tight" aria-labelledby="method-home">
             <div className="wrap">
               <div className="section-head">
-                <p className="eyebrow">Une démarche d'ingénierie</p>
-                <h2 id="method-home">Comprendre avant de modifier</h2>
+                <p className="eyebrow">Périmètre technique</p>
+                <h2 id="method-home">Une intervention full-stack, du navigateur à l'infrastructure</h2>
                 <p className="muted" style={{ maxWidth: "72ch" }}>
-                  Lecture du code et de l'infrastructure concernés, reproduction du problème, correction ciblée, tests de non-régression puis vérification en conditions réelles. Les outils servent à établir des faits et des mesures ; ils ne remplacent pas l'analyse du contexte.
+                  Un dysfonctionnement visible dans l'interface peut venir du serveur, d'une requête API, d'une base de données, d'une intégration externe ou de la configuration d'hébergement. L'analyse couvre le chemin réellement exécuté avant de décider où corriger.
                 </p>
               </div>
               <ol className="steps">
-                <li><h3>Observer</h3><p>Partir du comportement réel : logs, requêtes, navigateur, données et parcours utilisateur selon le cas.</p></li>
-                <li><h3>Expliquer</h3><p>Identifier la cause racine, les dépendances et les effets de bord possibles avant de modifier le code.</p></li>
-                <li><h3>Corriger</h3><p>Appliquer le changement au bon niveau : interface, serveur, base de données, intégration ou infrastructure.</p></li>
-                <li><h3>Vérifier</h3><p>Rejouer le scénario initial, tester les cas limites et documenter ce qui a été modifié et vérifié.</p></li>
+                <li><h3>Observer</h3><p>Reproduire le comportement et relever les éléments utiles : logs, requêtes réseau, données, configuration, navigateur et parcours utilisateur.</p></li>
+                <li><h3>Expliquer</h3><p>Remonter jusqu'à la cause racine, vérifier les dépendances et identifier les effets de bord possibles avant toute modification.</p></li>
+                <li><h3>Corriger</h3><p>Appliquer le changement au niveau approprié : interface, serveur, base de données, intégration, configuration ou infrastructure.</p></li>
+                <li><h3>Vérifier</h3><p>Rejouer le scénario initial, couvrir les cas limites et contrôler qu'une correction n'introduit pas de régression ailleurs.</p></li>
               </ol>
             </div>
           </section>
@@ -101,7 +101,7 @@ export async function ProblemsCatalogue({ searchParams, home = false }: { search
               <div className="cta-band">
                 <div>
                   <h2>Vous ne trouvez pas votre problème ?</h2>
-                  <p>Décrivez le symptôme, le contexte technique et ce qui a déjà été essayé. Le diagnostic commence par ces éléments.</p>
+                  <p>Décrivez le symptôme, le contexte technique, les erreurs observées et ce qui a déjà été essayé. Le diagnostic peut commencer sans que vous connaissiez la cause.</p>
                 </div>
                 <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
                   <Link className="btn btn-signal btn-lg" href="/contact?sujet=Demande%20de%20diagnostic">Demander un diagnostic</Link>
