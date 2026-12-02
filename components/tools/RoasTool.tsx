@@ -48,7 +48,7 @@ export default function RoasTool() {
               `Coût maximal par vente : ${money(r.maxCpa)}`,
               "Scénarios :",
               ...r.scenarios.map((x) => `ROAS ${fmt(x.roas, 1)} → ${fmt(x.sales)} ventes · CA ${money(x.revenue)} · résultat après publicité ${money(x.profit)}`),
-            ].join("\\n")}
+            ].join("\n")}
           />
         </div>
       ) : <p className="muted">Renseignez tous les champs pour voir le résultat.</p>}
