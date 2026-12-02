@@ -51,9 +51,9 @@ export default function SeoTool() {
               `Open Graph : ${data.openGraph ? "présent" : "absent"} · JSON-LD : ${data.jsonLd ? "présent" : "absent"}`,
               `Viewport : ${data.viewport ? "présente" : "absente"}`,
               data.issues.length
-                ? "Corrections détectées :\\n" + data.issues.map((i) => `[${i.level}] ${i.text} — ${i.fix}`).join("\\n")
+                ? "Corrections détectées :\n" + data.issues.map((i) => `[${i.level}] ${i.text} — ${i.fix}`).join("\n")
                 : "Corrections détectées : aucune sur les points contrôlés.",
-            ].join("\\n")}
+            ].join("\n")}
           />
         </div>
       ) : null}
