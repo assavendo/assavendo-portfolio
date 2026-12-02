@@ -31,7 +31,7 @@ export default function HeadersTool() {
               `Redirections : ${data.redirects.join(" → ") || "aucune détectée"}`,
               "Contrôles :",
               ...data.checks.map((c) => `[${c.status}] ${c.label}${c.found ? ` — trouvé : ${c.found}` : ""}${c.fix ? ` — correction : ${c.fix}` : ""}`),
-            ].join("\\n")}
+            ].join("\n")}
           />
         </div>
       ) : null}
